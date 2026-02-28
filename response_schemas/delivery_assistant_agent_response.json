@@ -1,0 +1,38 @@
+{
+  "agent_name": "Delivery Assistant Agent",
+  "agent_id": "69a31e8470705338bbd66d73",
+  "description": "Helps delivery partners with optimal delivery sequencing suggestions and generates status update messages for customers on GrocerDash platform",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "route_suggestion": "string",
+    "delivery_sequence": [
+      {
+        "step": "string",
+        "location": "string",
+        "estimated_time": "string",
+        "notes": "string"
+      }
+    ],
+    "status_message": "string",
+    "delivery_tips": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "route_suggestion": "Optimal delivery route description",
+    "delivery_sequence": [
+      {
+        "step": "sample string",
+        "location": "sample string",
+        "estimated_time": "sample string",
+        "notes": "sample string"
+      }
+    ],
+    "status_message": "Customer-facing status update message",
+    "delivery_tips": [
+      "sample string"
+    ]
+  }
+}

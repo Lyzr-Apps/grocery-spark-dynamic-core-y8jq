@@ -1,0 +1,66 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Input", "nodeCategory": "input"},
+      {"id": "customer_agent", "type": "Agent", "label": "Customer Assistant Agent", "nodeCategory": "agent"},
+      {"id": "admin_agent", "type": "Agent", "label": "Admin Insights Agent", "nodeCategory": "agent"},
+      {"id": "delivery_agent", "type": "Agent", "label": "Delivery Assistant Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Output", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "customer_agent"},
+      {"source": "input_node", "target": "admin_agent"},
+      {"source": "input_node", "target": "delivery_agent"},
+      {"source": "customer_agent", "target": "output_node"},
+      {"source": "admin_agent", "target": "output_node"},
+      {"source": "delivery_agent", "target": "output_node"}
+    ]
+  },
+  "agents": {
+    "customer_agent": {
+      "agent_id": "69a31e83ca382aad35aa3fa5",
+      "name": "Customer Assistant Agent",
+      "description": "Helps customers with product recommendations, search refinement, order FAQs, and personalized suggestions based on cart contents and browsing context for GrocerDash grocery delivery platform",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "agent_type": "json",
+      "has_tools": false,
+      "has_knowledge_base": false,
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false
+    },
+    "admin_agent": {
+      "agent_id": "69a31e83bb8cd9ab719844c0",
+      "name": "Admin Insights Agent",
+      "description": "Analyzes sales data summaries and inventory levels to generate actionable insights, trend summaries, and restocking recommendations for GrocerDash store managers",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1.0,
+      "agent_type": "json",
+      "has_tools": false,
+      "has_knowledge_base": false,
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false
+    },
+    "delivery_agent": {
+      "agent_id": "69a31e8470705338bbd66d73",
+      "name": "Delivery Assistant Agent",
+      "description": "Helps delivery partners with optimal delivery sequencing suggestions and generates status update messages for customers on GrocerDash platform",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1.0,
+      "agent_type": "json",
+      "has_tools": false,
+      "has_knowledge_base": false,
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false
+    }
+  }
+}

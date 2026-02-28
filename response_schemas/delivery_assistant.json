@@ -1,0 +1,49 @@
+{
+  "agent_id": "69a31e8470705338bbd66d73",
+  "agent_name": "Delivery Assistant Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "route_suggestion": {
+            "type": "string",
+            "description": "Optimal delivery route description"
+          },
+          "delivery_sequence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "step": {"type": "string"},
+                "location": {"type": "string"},
+                "estimated_time": {"type": "string"},
+                "notes": {"type": "string"}
+              },
+              "required": ["step", "location", "estimated_time", "notes"],
+              "additionalProperties": false
+            },
+            "description": "Ordered delivery sequence"
+          },
+          "status_message": {
+            "type": "string",
+            "description": "Customer-facing status update message"
+          },
+          "delivery_tips": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Tips for the delivery partner"
+          }
+        },
+        "required": ["route_suggestion", "delivery_sequence", "status_message", "delivery_tips"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

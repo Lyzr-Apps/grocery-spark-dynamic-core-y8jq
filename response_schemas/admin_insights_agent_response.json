@@ -1,0 +1,50 @@
+{
+  "agent_name": "Admin Insights Agent",
+  "agent_id": "69a31e83bb8cd9ab719844c0",
+  "description": "Analyzes sales data summaries and inventory levels to generate actionable insights, trend summaries, and restocking recommendations for GrocerDash store managers",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "summary": "string",
+    "insights": [
+      {
+        "title": "string",
+        "description": "string",
+        "priority": "string",
+        "metric_value": "string",
+        "action_item": "string"
+      }
+    ],
+    "low_stock_alerts": [
+      {
+        "product_name": "string",
+        "current_stock": "string",
+        "recommended_reorder": "string",
+        "urgency": "string"
+      }
+    ],
+    "trend_summary": "string"
+  },
+  "example_response": {
+    "summary": "Executive summary of insights",
+    "insights": [
+      {
+        "title": "sample string",
+        "description": "sample string",
+        "priority": "sample string",
+        "metric_value": "sample string",
+        "action_item": "sample string"
+      }
+    ],
+    "low_stock_alerts": [
+      {
+        "product_name": "sample string",
+        "current_stock": "sample string",
+        "recommended_reorder": "sample string",
+        "urgency": "sample string"
+      }
+    ],
+    "trend_summary": "Overall trend analysis"
+  }
+}

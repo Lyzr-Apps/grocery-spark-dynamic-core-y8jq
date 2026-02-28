@@ -1,0 +1,46 @@
+{
+  "agent_id": "69a31e83ca382aad35aa3fa5",
+  "agent_name": "Customer Assistant Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Main response message to the customer"
+          },
+          "recommendations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "product_name": {"type": "string"},
+                "brand": {"type": "string"},
+                "price": {"type": "string"},
+                "category": {"type": "string"},
+                "reason": {"type": "string"}
+              },
+              "required": ["product_name", "brand", "price", "category", "reason"],
+              "additionalProperties": false
+            },
+            "description": "Product recommendations if applicable"
+          },
+          "search_tips": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Search refinement suggestions if applicable"
+          }
+        },
+        "required": ["message", "recommendations", "search_tips"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

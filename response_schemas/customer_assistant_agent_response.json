@@ -1,0 +1,38 @@
+{
+  "agent_name": "Customer Assistant Agent",
+  "agent_id": "69a31e83ca382aad35aa3fa5",
+  "description": "Helps customers with product recommendations, search refinement, order FAQs, and personalized suggestions based on cart contents and browsing context for GrocerDash grocery delivery platform",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "message": "string",
+    "recommendations": [
+      {
+        "product_name": "string",
+        "brand": "string",
+        "price": "string",
+        "category": "string",
+        "reason": "string"
+      }
+    ],
+    "search_tips": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "message": "Main response message to the customer",
+    "recommendations": [
+      {
+        "product_name": "sample string",
+        "brand": "sample string",
+        "price": "sample string",
+        "category": "sample string",
+        "reason": "sample string"
+      }
+    ],
+    "search_tips": [
+      "sample string"
+    ]
+  }
+}

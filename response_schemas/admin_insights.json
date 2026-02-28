@@ -1,0 +1,60 @@
+{
+  "agent_id": "69a31e83bb8cd9ab719844c0",
+  "agent_name": "Admin Insights Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string",
+            "description": "Executive summary of insights"
+          },
+          "insights": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {"type": "string"},
+                "description": {"type": "string"},
+                "priority": {"type": "string"},
+                "metric_value": {"type": "string"},
+                "action_item": {"type": "string"}
+              },
+              "required": ["title", "description", "priority", "metric_value", "action_item"],
+              "additionalProperties": false
+            },
+            "description": "List of business insights"
+          },
+          "low_stock_alerts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "product_name": {"type": "string"},
+                "current_stock": {"type": "string"},
+                "recommended_reorder": {"type": "string"},
+                "urgency": {"type": "string"}
+              },
+              "required": ["product_name", "current_stock", "recommended_reorder", "urgency"],
+              "additionalProperties": false
+            },
+            "description": "Low stock product alerts"
+          },
+          "trend_summary": {
+            "type": "string",
+            "description": "Overall trend analysis"
+          }
+        },
+        "required": ["summary", "insights", "low_stock_alerts", "trend_summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
